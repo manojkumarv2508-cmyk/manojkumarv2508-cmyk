@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="Systems Architecture Flow">
+  <defs>
+    <linearGradient id="flowBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A10"/>
+      <stop offset="100%" stop-color="#0C1220"/>
+    </linearGradient>
+    <linearGradient id="hubStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#3479FF"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <pattern id="sysGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#172033"/>
+    </pattern>
+    <filter id="pktGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style><![CDATA[
+      .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      @keyframes corePulse {
+        0%, 100% { opacity: 0.75; }
+        50% { opacity: 1; }
+      }
+      .hub-pulse { animation: corePulse 2.8s ease-in-out infinite; }
+    ]]></style>
+  </defs>
+
+  <rect width="1200" height="310" rx="16" fill="url(#flowBg)" stroke="#1E293B" stroke-width="1.5"/>
+  <rect width="1200" height="310" rx="16" fill="url(#sysGrid)"/>
+
+  <!-- Header Label -->
+  <text x="36" y="34" fill="#64748B" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4">
+    ARCHITECTURE // HOW IDEAS BECOME PRODUCTION SYSTEMS
+  </text>
+
+  <!-- Central Top Hub -->
+  <g transform="translate(380, 48)">
+    <rect width="440" height="52" rx="12" fill="#0F172A" stroke="url(#hubStroke)" stroke-width="1.6" class="hub-pulse"/>
+    <circle cx="24" cy="26" r="5" fill="#22D3EE" filter="url(#pktGlow)">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="42" y="23" fill="#F8FAFC" class="mono" font-size="12.5" font-weight="700" letter-spacing="0.8">
+      MANOJ // SYSTEM_CORE
+    </text>
+    <text x="42" y="39" fill="#94A3B8" class="mono" font-size="11">
+      Problem Framing → Architecture → End-to-End Ship
+    </text>
+  </g>
+
+  <!-- Routing Conduits -->
+  <g fill="none" stroke="#283C5C" stroke-width="2">
+    <path id="trace1" d="M 520 100 C 520 132, 174 114, 174 156"/>
+    <path id="trace2" d="M 573 100 C 573 130, 458 118, 458 156"/>
+    <path id="trace3" d="M 627 100 C 627 130, 742 118, 742 156"/>
+    <path id="trace4" d="M 680 100 C 680 132, 1026 114, 1026 156"/>
+  </g>
+
+  <!-- Animated Flowing Data Packets (negative begin so all start mid-flight immediately) -->
+  <circle cx="-20" cy="-20" r="4.5" fill="#22D3EE" filter="url(#pktGlow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite" begin="0s">
+      <mpath href="#trace1"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.2s" begin="0s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="-20" cy="-20" r="4.5" fill="#A78BFA" filter="url(#pktGlow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite" begin="-0.55s">
+      <mpath href="#trace2"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.2s" begin="-0.55s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="-20" cy="-20" r="4.5" fill="#3479FF" filter="url(#pktGlow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite" begin="-1.10s">
+      <mpath href="#trace3"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.2s" begin="-1.10s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="-20" cy="-20" r="4.5" fill="#34D399" filter="url(#pktGlow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite" begin="-1.65s">
+      <mpath href="#trace4"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.2s" begin="-1.65s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Card 1: Voice & Edge AI -->
+  <g transform="translate(46, 156)">
+    <rect width="256" height="126" rx="12" fill="#0B1220" stroke="#1E293B" stroke-width="1.3"/>
+    <rect x="12" y="0" width="232" height="3" rx="1.5" fill="#22D3EE"/>
+    <circle cx="128" cy="1.5" r="4" fill="#22D3EE"/>
+    <text x="18" y="28" fill="#22D3EE" class="mono" font-size="11" font-weight="700">01 // VOICE &amp; EDGE AI</text>
+    <text x="18" y="52" fill="#F8FAFC" class="sans" font-size="16" font-weight="700">Real-Time Speech &amp; Mobile</text>
+    <text x="18" y="75" fill="#94A3B8" class="sans" font-size="12.5">Streaming STT/TTS ledgers &amp;</text>
+    <text x="18" y="92" fill="#94A3B8" class="sans" font-size="12.5">on-device visual intelligence.</text>
+    <text x="18" y="113" fill="#64748B" class="mono" font-size="10.5">voice-khata · screenio</text>
+  </g>
+
+  <!-- Card 2: Agent & RAG Systems -->
+  <g transform="translate(330, 156)">
+    <rect width="256" height="126" rx="12" fill="#0B1220" stroke="#1E293B" stroke-width="1.3"/>
+    <rect x="12" y="0" width="232" height="3" rx="1.5" fill="#A78BFA"/>
+    <circle cx="128" cy="1.5" r="4" fill="#A78BFA"/>
+    <text x="18" y="28" fill="#A78BFA" class="mono" font-size="11" font-weight="700">02 // AGENTIC AI &amp; RAG</text>
+    <text x="18" y="52" fill="#F8FAFC" class="sans" font-size="16" font-weight="700">Verification &amp; Multi-Agent</text>
+    <text x="18" y="75" fill="#94A3B8" class="sans" font-size="12.5">Live-web fact checking, parallel</text>
+    <text x="18" y="92" fill="#94A3B8" class="sans" font-size="12.5">NLP pipelines &amp; PGVector search.</text>
+    <text x="18" y="113" fill="#64748B" class="mono" font-size="10.5">stalecheck · SENTIQUE</text>
+  </g>
+
+  <!-- Card 3: Spatial & Full-Stack -->
+  <g transform="translate(614, 156)">
+    <rect width="256" height="126" rx="12" fill="#0B1220" stroke="#1E293B" stroke-width="1.3"/>
+    <rect x="12" y="0" width="232" height="3" rx="1.5" fill="#3479FF"/>
+    <circle cx="128" cy="1.5" r="4" fill="#3479FF"/>
+    <text x="18" y="28" fill="#3479FF" class="mono" font-size="11" font-weight="700">03 // SPATIAL &amp; WEB</text>
+    <text x="18" y="52" fill="#F8FAFC" class="sans" font-size="16" font-weight="700">Canvas UI &amp; Full-Stack Apps</text>
+    <text x="18" y="75" fill="#94A3B8" class="sans" font-size="12.5">Infinite whiteboards, Swiss-grid</text>
+    <text x="18" y="92" fill="#94A3B8" class="sans" font-size="12.5">matrices &amp; reactive dashboards.</text>
+    <text x="18" y="113" fill="#64748B" class="mono" font-size="10.5">moodcanvas · repovault · tracko</text>
+  </g>
+
+  <!-- Card 4: Zero-Trust Privacy -->
+  <g transform="translate(898, 156)">
+    <rect width="256" height="126" rx="12" fill="#0B1220" stroke="#1E293B" stroke-width="1.3"/>
+    <rect x="12" y="0" width="232" height="3" rx="1.5" fill="#34D399"/>
+    <circle cx="128" cy="1.5" r="4" fill="#34D399"/>
+    <text x="18" y="28" fill="#34D399" class="mono" font-size="11" font-weight="700">04 // ZERO-TRUST PRIVACY</text>
+    <text x="18" y="52" fill="#F8FAFC" class="sans" font-size="16" font-weight="700">Local-First &amp; Air-Gapped</text>
+    <text x="18" y="75" fill="#94A3B8" class="sans" font-size="12.5">Autonomous privacy orchestration,</text>
+    <text x="18" y="92" fill="#94A3B8" class="sans" font-size="12.5">applied crypto &amp; zero cloud leaks.</text>
+    <text x="18" y="113" fill="#64748B" class="mono" font-size="10.5">wizard · defect-detection</text>
+  </g>
+</svg>
